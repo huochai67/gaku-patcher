@@ -3,9 +3,8 @@ main = "src/worker.ts"
 compatibility_date = "2026-07-23"
 
 [vars]
-# Replace these values before the first deployment.
-GITHUB_OWNER = "YOUR_GITHUB_OWNER"
-GITHUB_REPO = "YOUR_GITHUB_REPOSITORY"
+GITHUB_OWNER = "huochai67"
+GITHUB_REPO = "gaku-patcher"
 
 [assets]
 directory = "./public"
