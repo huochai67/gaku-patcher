@@ -1,0 +1,60 @@
+name: Build embedded APK
+
+on:
+  schedule:
+    - cron: "0 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.value }}
+      should_build: ${{ steps.version.outputs.should_build }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(python scripts/play_version.py)"
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "should_build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.should_build == 'true'
+    runs-on: ubuntu-latest
+    env:
+      PLAY_EMAIL: ${{ secrets.PLAY_EMAIL }}
+      AAS_TOKEN: ${{ secrets.AAS_TOKEN }}
+      VERSION: ${{ needs.check.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: "21"
+          java-package: jre
+      - name: Download build tools
+        run: bash scripts/download-tools.sh
+      - name: Download and patch APK
+        run: bash scripts/build-embedded.sh "$VERSION"
+      - name: Generate release manifest
+        run: bash scripts/write-manifest.sh "$VERSION"
+      - name: Publish GitHub Release
+        run: |
+          gh release create "$VERSION" \
+            "build/Gaku_${VERSION}_embedded.apk" \
+            "build/Gaku_${VERSION}_embedded.apk.sha256" \
+            manifest.json \
+            --title "Gaku ${VERSION}" \
+            --notes "Embedded Localify APK for Gaku ${VERSION}."

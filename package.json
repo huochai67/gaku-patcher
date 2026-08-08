@@ -1,0 +1,23 @@
+{
+  "name": "gaku-patcher-worker",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20260723.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16",
+    "wrangler": "^4.57.0"
+  },
+  "allowScripts": {
+    "workerd@1.20260721.1": true,
+    "esbuild@0.28.1": true,
+    "sharp@0.34.5": true
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+dist/
+coverage/
+build/
+*.apk
+*.jar
+apkeep
