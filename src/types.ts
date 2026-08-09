@@ -5,20 +5,23 @@ export interface Env {
   GITHUB_TOKEN?: string;
 }
 
-interface GithubAsset {
+export interface GithubAsset {
   name: string;
   size: number;
   content_type: string;
   browser_download_url: string;
   digest: string | null;
+  [key: string]: unknown;
 }
 
 export interface GithubRelease {
   tag_name: string;
   name: string | null;
   published_at: string | null;
+  updated_at: string;
   html_url: string;
   assets: GithubAsset[];
+  [key: string]: unknown;
 }
 
 export interface ReleaseAsset {

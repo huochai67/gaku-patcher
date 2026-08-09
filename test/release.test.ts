@@ -7,6 +7,7 @@ describe("release normalization", () => {
       tag_name: "3.2.1",
       name: "3.2.1",
       published_at: "2026-07-22T11:03:59Z",
+      updated_at: "2026-07-22T11:03:59Z",
       html_url: "https://github.com/example/gaku-patcher/releases/tag/3.2.1",
       assets: [
         { name: "notes.txt", size: 1, content_type: "text/plain", browser_download_url: "https://example.test/notes", digest: null },

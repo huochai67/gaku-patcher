@@ -47,6 +47,20 @@
 
 下载接口接受并转发 `Range` 和 `If-Range` 请求头，支持下载器断点续传。响应不经 Cloudflare Cache 缓存，以避免超过 512 MB 的单对象缓存上限。
 
+## `GET /api/gkms_trans_data`
+
+返回 `huochai67/gkm_tl` 最新 Release 的完整 GitHub JSON，但：
+
+- `tag_name` 改为 `nightly-mmdd`（按 `updated_at` 的 UTC 日期推导）；
+- 名为 `GakumasTranslationData.zip` 的 asset 的 `browser_download_url` 改为当前域名下的 `/api/GakumasTranslationData.zip`；
+- 其余字段与 asset 原样保留。
+
+响应头 `X-Release-Cache` 为 `HIT` 或 `MISS`，复用最新 Release 的 10 分钟缓存。
+
+## `GET` / `HEAD /api/GakumasTranslationData.zip`
+
+流式代理 `huochai67/gkm_tl` 最新 Release 中的 `GakumasTranslationData.zip`，接受并转发 `Range` 与 `If-Range`，支持断点续传。URL 固定指向该 asset；若 Release 中不存在该 asset 则返回 404。响应经 `X-Download-Proxy: gaku-patcher` 标记，且不会被边缘缓存。
+
 ## 错误格式
 
 ```json
