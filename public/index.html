@@ -3,41 +3,65 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101722" />
+    <meta name="theme-color" content="#FBF7FF" />
     <title>Gaku Patcher</title>
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
     <main>
       <nav>
-        <a class="wordmark" href="/">GAKU <span>PATCHER</span></a>
+        <a class="wordmark" href="/">
+          <!-- <span class="badge" aria-hidden="true">★</span> -->
+          <span class="wordmark-text">GAKU <em>PATCHER</em></span>
+        </a>
         <a class="api-link" href="/api/releases/latest">Release API</a>
       </nav>
       <section class="hero">
-        <p class="eyebrow">IDOLMASTER GAKUEN / LOCALIFY</p>
+        <p class="eyebrow"><span aria-hidden="true">★</span> IDOLMASTER GAKUEN / LOCALIFY <span aria-hidden="true">★</span></p>
         <h1>内嵌式<br /><i>翻译补丁</i></h1>
-        <p class="lede">自动构建的 Gakumas 嵌入式 Localify APK。下载链路由边缘 Worker 流式代理，支持断点续传。</p>
+        <p class="lede">自动构建的 Gakumas 嵌入式 Localify APK，还有每日更新的翻译数据。下载链路由边缘 Worker 流式代理，支持断点续传。</p>
+        <span class="star star-1" aria-hidden="true">★</span>
+        <span class="star star-2" aria-hidden="true">★</span>
+        <span class="star star-3" aria-hidden="true">★</span>
       </section>
-      <section class="release-card" aria-live="polite">
-        <div class="release-label">LATEST RELEASE</div>
-        <div id="release-state" class="release-state">正在取得最新构建...</div>
-        <div id="release-details" hidden>
-          <div class="version-line"><span id="version"></span><span class="pill">EMBEDDED</span></div>
-          <dl>
-            <div><dt>文件</dt><dd id="filename"></dd></div>
-            <div><dt>大小</dt><dd id="filesize"></dd></div>
-            <div><dt>发布</dt><dd id="published"></dd></div>
-          </dl>
-          <a id="download" class="download" href="/download/latest">下载 APK <b>↓</b></a>
-          <p class="checksum">SHA-256 <code id="checksum">发布时计算</code></p>
-        </div>
-      </section>
+      <div class="cards">
+        <section class="release-card" aria-live="polite">
+          <div class="ribbon-label">LATEST RELEASE</div>
+          <span class="star corner" aria-hidden="true">★</span>
+          <div id="release-state" class="card-state">正在取得最新构建...</div>
+          <div id="release-details" hidden>
+            <div class="version-line"><span id="version"></span><span class="pill">EMBEDDED</span></div>
+            <dl>
+              <div><dt>文件</dt><dd id="filename"></dd></div>
+              <div><dt>大小</dt><dd id="filesize"></dd></div>
+              <div><dt>发布</dt><dd id="published"></dd></div>
+            </dl>
+            <a id="download" class="download" href="/download/latest">下载 APK <b>↓</b></a>
+            <p class="checksum">SHA-256 <code id="checksum">发布时计算</code></p>
+          </div>
+        </section>
+        <section id="trans-card" class="trans-card" aria-live="polite">
+          <div class="ribbon-label">TRANSLATION DATA</div>
+          <span class="star corner" aria-hidden="true">★</span>
+          <div id="trans-state" class="card-state">正在寻找今天的翻译数据...</div>
+          <div id="trans-details" hidden>
+            <div class="version-line"><span id="trans-version"></span><span class="pill trans-pill">NIGHTLY</span></div>
+            <dl>
+              <div><dt>更新</dt><dd id="trans-date"></dd></div>
+              <div><dt>大小</dt><dd id="trans-size"></dd></div>
+              <div><dt>类型</dt><dd>ZIP 压缩包</dd></div>
+            </dl>
+            <a id="trans-download" class="download trans-download" href="/api/GakumasTranslationData.zip">下载翻译数据 <b>↓</b></a>
+            <p class="checksum">nightly 构建 · 上游 <code>gkm_tl</code></p>
+          </div>
+        </section>
+      </div>
       <section class="notes">
-        <article><b>01</b><p>安装前请卸载官方版本或使用独立包名版本。此产物为内嵌 Localify 版本。</p></article>
-        <article><b>02</b><p>下载可断点续传。请在安装完成后按 Localify 的说明配置翻译资源。</p></article>
+        <article><b>★ 01</b><p>安装前请卸载官方版本或使用独立包名版本。此产物为内嵌 Localify 版本。</p></article>
+        <article><b>★ 02</b><p>下载可断点续传。请在安装完成设置从服务器检查热更新资源。https://gakumas.nicefish4520.com/api/gkms_trans_data</p></article>
       </section>
     </main>
-    <footer><span>GAKU PATCHER</span><span>EDGE DISTRIBUTION</span></footer>
+    <footer><span>GAKU PATCHER</span><span class="star" aria-hidden="true">★</span><span>EDGE DISTRIBUTION</span></footer>
     <script src="/app.js" defer></script>
   </body>
 </html>
