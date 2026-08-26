@@ -12,28 +12,66 @@ function createDeferred<T = void>() {
 }
 
 describe("frontend app.js translation date display", () => {
-  let elements: Record<string, { textContent?: string; hidden?: boolean; classList?: { add: (c: string) => void }; href?: string }>;
+  let elements: Record<string, {
+    id?: string;
+    textContent?: string;
+    hidden?: boolean;
+    classList?: { add: (c: string) => void; remove?: (c: string) => void; toggle?: (c: string, state?: boolean) => void };
+    href?: string;
+    onclick?: (() => void) | null;
+    addEventListener?: (event: string, cb: () => void) => void;
+    getAttribute?: (attr: string) => string | null;
+    setAttribute?: (attr: string, val: string) => void;
+  }>;
 
   beforeEach(() => {
     elements = {
-      "#release-state": { textContent: "", hidden: false, classList: { add: vi.fn() } },
+      "#release-state": { textContent: "", hidden: false, classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() } },
       "#release-details": { hidden: true },
-      "#trans-state": { textContent: "", hidden: false, classList: { add: vi.fn() } },
+      "#trans-state": { textContent: "", hidden: false, classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() } },
       "#trans-details": { hidden: true },
       "#version": { textContent: "" },
       "#filename": { textContent: "" },
       "#filesize": { textContent: "" },
       "#published": { textContent: "" },
-      "#checksum": { textContent: "" },
+      "#checksum": { textContent: "", onclick: null },
       "#download": { href: "" },
       "#trans-version": { textContent: "" },
       "#trans-date": { textContent: "" },
       "#trans-size": { textContent: "" },
       "#trans-download": { href: "" },
+      "#trans-api-url": { textContent: "https://gakumas.nicefish4520.com/api/gkms_trans_data" },
+      "#copy-url-btn": { textContent: "复制", classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() }, addEventListener: vi.fn() },
     };
+
+    const mockTabs = [
+      {
+        getAttribute: (attr: string) => (attr === "data-target" ? "panel-apk" : null),
+        classList: { toggle: vi.fn() },
+        setAttribute: vi.fn(),
+        addEventListener: vi.fn(),
+      },
+      {
+        getAttribute: (attr: string) => (attr === "data-target" ? "panel-trans" : null),
+        classList: { toggle: vi.fn() },
+        setAttribute: vi.fn(),
+        addEventListener: vi.fn(),
+      },
+    ];
+
+    const mockPanels = [
+      { id: "panel-apk", classList: { toggle: vi.fn() } },
+      { id: "panel-trans", classList: { toggle: vi.fn() } },
+    ];
 
     vi.stubGlobal("document", {
       querySelector: (selector: string) => elements[selector] || null,
+      querySelectorAll: (selector: string) => {
+        if (selector === ".hub-tab") return mockTabs;
+        if (selector === ".hub-panel") return mockPanels;
+        return [];
+      },
+      body: { appendChild: vi.fn() },
     });
   });
 
@@ -81,7 +119,7 @@ describe("frontend app.js translation date display", () => {
         return new Response(JSON.stringify({
           version: "1.0.0",
           publishedAt: "2026-08-01T00:00:00Z",
-          asset: { name: "test.apk", bytes: 1000, sha256: null },
+          asset: { name: "test.apk", bytes: 1000, sha256: "d7d33e" },
           downloadUrl: "/download/1.0.0",
         }), { status: 200, headers: { "Content-Type": "application/json" } });
       }
@@ -97,6 +135,9 @@ describe("frontend app.js translation date display", () => {
     expect(elements["#trans-date"].textContent).toContain("20");
     expect(elements["#trans-date"].textContent).not.toContain("1日");
     expect(elements["#trans-date"].textContent).not.toContain("5日");
+    expect(elements["#checksum"].textContent).toBe("d7d33e");
+    expect(typeof elements["#checksum"].onclick).toBe("function");
+    expect(elements["#copy-url-btn"].addEventListener).toHaveBeenCalledWith("click", expect.any(Function));
   });
 
   it("falls back to release updated_at/published_at when asset updated_at is absent", async () => {

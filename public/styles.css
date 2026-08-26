@@ -1,369 +1,906 @@
 @import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap");
 
 :root {
-  /* 底色与文字 */
-  --bg: #FBF7FF;
-  --bg-soft: #F2EDFB;
-  --ink: #3B335C;
-  --ink-soft: #6E6790;
+  /* 品牌调色板 */
+  --bg: #FAF6FF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-glass: rgba(255, 255, 255, 0.72);
+  --bg-tile: #F4EFFC;
+  --ink-primary: #2B2347;
+  --ink-secondary: #655C82;
+  --ink-tertiary: #928AA8;
 
-  /* 主题色：学園偶像 */
-  --sky: #7EC8E3;       /* 天空蓝 - APK 卡片主色 */
-  --sky-deep: #4FA9D1;
-  --sakura: #FF9ECB;    /* 樱花粉 - 翻译数据卡片主色 */
-  --sakura-deep: #F77AB2;
-  --sun: #FFD56B;       /* 阳光黄 - 强调/徽章 */
-  --mint: #7BD9A4;      /* 薄荷绿 - 成功/辅助 */
+  /* 学园偶像主题强调色 */
+  --sky-main: #3CA5DB;
+  --sky-gradient: linear-gradient(135deg, #4EBBEF 0%, #2993CC 100%);
+  --sky-light: #EBF6FC;
+  --sky-glow: rgba(60, 165, 219, 0.35);
 
-  /* 边与卡 */
-  --card: #FFFFFF;
-  --line: #E5DFF5;
-  --shadow: 0 6px 24px rgba(123, 99, 168, .12);
+  --pink-main: #FA6B9D;
+  --pink-gradient: linear-gradient(135deg, #FF82B2 0%, #F55589 100%);
+  --pink-light: #FDF0F5;
+  --pink-glow: rgba(250, 107, 157, 0.35);
 
-  /* 圆角 */
-  --r-lg: 24px;
-  --r-md: 16px;
+  --gold-main: #FFB300;
+  --gold-glow: rgba(255, 179, 0, 0.35);
+  --mint-main: #27AE60;
+
+  /* 边框与阴影 */
+  --border-subtle: rgba(225, 215, 245, 0.8);
+  --border-focus: #3CA5DB;
+  --shadow-sm: 0 2px 8px rgba(100, 75, 140, 0.04);
+  --shadow-md: 0 8px 24px rgba(100, 75, 140, 0.08), 0 2px 6px rgba(100, 75, 140, 0.03);
+  --shadow-lg: 0 16px 40px rgba(100, 75, 140, 0.12), 0 4px 12px rgba(100, 75, 140, 0.04);
+
+  /* 圆角规范 */
+  --r-xl: 28px;
+  --r-lg: 20px;
+  --r-md: 14px;
   --r-sm: 10px;
-  --r-pill: 999px;
+  --r-pill: 9999px;
 
-  color: var(--ink);
-  background: var(--bg);
-  font-family: "Nunito", system-ui, sans-serif;
+  color: var(--ink-primary);
+  background-color: var(--bg);
+  font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-::selection { background: #FFD9EA; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+::selection {
+  background: #FFD2E5;
+  color: var(--ink-primary);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
   min-width: 320px;
-  /* 舞台聚光 */
-  background:
-    radial-gradient(circle at 86% 8%, rgba(255, 158, 203, .30) 0, transparent 26rem),
-    radial-gradient(circle at 10% 26%, rgba(126, 200, 227, .26) 0, transparent 30rem),
-    radial-gradient(circle at 62% 88%, rgba(255, 213, 107, .22) 0, transparent 28rem),
-    var(--bg);
+  overflow-x: hidden;
+  position: relative;
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
-main {
-  width: min(1080px, calc(100% - 40px));
-  margin: auto;
-  padding: 28px 0 88px;
+/* ---------- 舞台流动氛围光晕 ---------- */
+.glow-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
 }
 
-:focus-visible { outline: 3px solid var(--sky-deep); outline-offset: 3px; border-radius: 6px; }
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.45;
+  animation: floatSlow 18s ease-in-out infinite alternate;
+}
 
-/* ---------- 导航 / wordmark ---------- */
-nav {
+.blob-1 {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  right: -100px;
+  background: radial-gradient(circle, #FFB0D2, rgba(255, 176, 210, 0));
+}
+
+.blob-2 {
+  width: 520px;
+  height: 520px;
+  top: 25%;
+  left: -150px;
+  background: radial-gradient(circle, #A5E0FA, rgba(165, 224, 250, 0));
+  animation-delay: -6s;
+}
+
+.blob-3 {
+  width: 450px;
+  height: 450px;
+  bottom: 5%;
+  right: 15%;
+  background: radial-gradient(circle, #FFE59E, rgba(255, 229, 158, 0));
+  animation-delay: -12s;
+}
+
+@keyframes floatSlow {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(30px) scale(1.08); }
+  100% { transform: translateY(-20px) scale(0.95); }
+}
+
+/* ---------- 顶栏导航 ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: rgba(250, 246, 255, 0.82);
+  border-bottom: 1px solid rgba(225, 215, 245, 0.6);
+  padding: env(safe-area-inset-top, 0px) 0 0;
+}
+
+.header-container {
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  height: 64px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 56px;
+  gap: 12px;
 }
 
-.wordmark {
+.brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  color: var(--ink);
+  gap: 9px;
   text-decoration: none;
+  color: var(--ink-primary);
+  touch-action: manipulation;
 }
 
-.badge {
-  flex: none;
-  width: 40px;
-  height: 40px;
+.brand-star {
   display: grid;
   place-items: center;
-  border: 2px solid var(--sky-deep);
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, #FFF6D6, #FFE28A);
+  color: var(--gold-main);
+  border: 1.5px solid rgba(255, 179, 0, 0.5);
   border-radius: 50%;
-  background: var(--card);
-  color: var(--sun);
-  font-size: 17px;
-  box-shadow: 0 2px 10px rgba(79, 169, 209, .30);
+  font-size: 15px;
+  box-shadow: 0 2px 8px var(--gold-glow);
+  transition: transform 0.25s ease;
 }
 
-.wordmark-text {
-  font: 800 18px "Baloo 2", "Nunito", sans-serif;
-  letter-spacing: .03em;
+.brand:hover .brand-star,
+.brand:active .brand-star {
+  transform: rotate(72deg) scale(1.1);
 }
-.wordmark-text em { font-style: normal; color: var(--sakura-deep); }
 
-.api-link {
-  flex: none;
-  color: #fff;
-  background: linear-gradient(100deg, var(--sky), var(--sakura));
-  font: 700 12px "DM Mono", monospace;
-  letter-spacing: .08em;
-  text-decoration: none;
-  padding: 10px 18px;
-  border-radius: var(--r-pill);
-  box-shadow: 0 4px 14px rgba(126, 200, 227, .45);
-  transition: transform .15s ease, box-shadow .15s ease;
+.brand-name {
+  font: 800 17px "Baloo 2", "Nunito", sans-serif;
+  letter-spacing: 0.04em;
 }
-.api-link:hover { transform: translateY(-2px); box-shadow: 0 7px 18px rgba(247, 122, 178, .50); }
+.brand-name em {
+  font-style: normal;
+  color: var(--pink-main);
+  margin-left: 2px;
+}
 
-/* ---------- hero ---------- */
-.hero { position: relative; margin: 0 0 56px; max-width: 640px; }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-.eyebrow {
+.edge-status {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin: 0 0 18px;
-  padding: 7px 14px;
-  border: 1.5px solid var(--sakura);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--r-pill);
-  background: var(--card);
-  color: var(--sakura-deep);
+  padding: 4px 10px;
   font: 700 11px "DM Mono", monospace;
-  letter-spacing: .14em;
+  color: var(--ink-secondary);
 }
-.eyebrow span { color: var(--sun); }
 
-h1 {
-  margin: 0 0 20px;
-  font: 800 clamp(2.7rem, 7vw, 4.7rem)/1.06 "Baloo 2", "Nunito", sans-serif;
-  letter-spacing: .01em;
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint-main);
+  box-shadow: 0 0 6px rgba(39, 174, 96, 0.6);
+  animation: pulseDot 2s infinite;
 }
-h1 i {
-  font-style: normal;
-  background: linear-gradient(95deg, var(--sky-deep), var(--sakura-deep));
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+
+.nav-api-btn {
+  text-decoration: none;
+  font: 700 11px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--sky-main), var(--pink-main));
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  box-shadow: 0 3px 10px rgba(60, 165, 219, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  white-space: nowrap;
+}
+
+.nav-api-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(250, 107, 157, 0.45);
+}
+
+.nav-api-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- 主体内容区 ---------- */
+.main-content {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 44px) 0 clamp(48px, 8vw, 80px);
+}
+
+/* ---------- Hero 标头区 ---------- */
+.hero-section {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto clamp(28px, 6vw, 48px);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #fff;
+  border: 1.5px solid rgba(250, 107, 157, 0.4);
+  border-radius: var(--r-pill);
+  padding: 5px 14px;
+  font: 700 11px "DM Mono", monospace;
+  letter-spacing: 0.12em;
+  color: var(--pink-main);
+  box-shadow: 0 2px 10px rgba(250, 107, 157, 0.15);
+  margin-bottom: 14px;
+}
+
+.hero-badge .star-icon {
+  color: var(--gold-main);
+  font-size: 13px;
+}
+
+.hero-title {
+  margin: 0 0 12px;
+  font: 800 clamp(2.3rem, 7vw, 3.8rem)/1.12 "Baloo 2", "Nunito", sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #2D9CDB 0%, #FA6B9D 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.lede {
-  max-width: 520px;
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 17px;
-  line-height: 1.7;
+.hero-desc {
+  margin: 0 auto;
+  font-size: clamp(14.5px, 3.5vw, 16.5px);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 540px;
 }
 
-/* 装饰星星 */
-@keyframes twinkle {
-  0%, 100% { opacity: .30; transform: scale(.9) rotate(0deg); }
-  50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
-}
-.star { display: inline-block; color: var(--sun); animation: twinkle 2.4s ease-in-out infinite; }
-.star-1 { position: absolute; top: 6px; right: 4%; font-size: 22px; color: var(--sakura); animation-delay: 0s; }
-.star-2 { position: absolute; top: 128px; right: 24%; font-size: 14px; color: var(--sun); animation-delay: .6s; }
-.star-3 { position: absolute; top: 218px; right: 10%; font-size: 17px; color: var(--sky-deep); animation-delay: 1.2s; }
-
-/* ---------- 卡片布局 ---------- */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-  align-items: stretch;
+/* ---------- 核心分发工作台 (Hub Container) ---------- */
+.hub-container {
+  margin-bottom: clamp(36px, 7vw, 56px);
 }
 
-/* ---------- 主卡片（APK 天空蓝 / 翻译数据 樱花粉） ---------- */
-.release-card, .trans-card {
-  position: relative;
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-lg);
-  box-shadow: var(--shadow);
-  padding: 30px;
-  padding-top: 66px;
+/* 移动端标签切换条 */
+.hub-tab-bar {
+  display: none;
+  background: rgba(235, 226, 250, 0.75);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-pill);
+  padding: 4px;
+  margin: 0 auto 20px;
+  max-width: 440px;
+  backdrop-filter: blur(12px);
 }
 
-/* 丝带标签 */
-.release-card::before {
-  content: "";
-  position: absolute;
-  top: 20px;
-  left: -6px;
-  width: 210px;
-  height: 34px;
-  background: linear-gradient(100deg, var(--sakura-deep), var(--sun));
-  border-radius: var(--r-sm) var(--r-sm) var(--r-sm) 4px;
-  transform: rotate(-1.5deg);
-  box-shadow: 0 4px 12px rgba(247, 122, 178, .35);
-  z-index: 1;
-}
-
-/* 翻译数据卡片丝带：天空蓝→樱花粉，与导航胶囊呼应 */
-.trans-card::before {
-  content: "";
-  position: absolute;
-  top: 20px;
-  left: -6px;
-  width: 210px;
-  height: 34px;
-  background: linear-gradient(100deg, var(--sky-deep), var(--sakura-deep));
-  border-radius: var(--r-sm) var(--r-sm) var(--r-sm) 4px;
-  transform: rotate(-1.5deg);
-  box-shadow: 0 4px 12px rgba(79, 169, 209, .35);
-  z-index: 1;
-}
-
-.ribbon-label {
-  position: absolute;
-  top: 28px;
-  left: 20px;
-  z-index: 2;
-  color: #fff;
-  font: 700 11px "DM Mono", monospace;
-  letter-spacing: .14em;
-  text-shadow: 0 1px 2px rgba(120, 40, 90, .35);
-}
-
-.star.corner {
-  position: absolute;
-  top: 22px;
-  right: 22px;
-  font-size: 20px;
-  color: var(--sun);
-  opacity: .85;
-}
-
-.card-state {
-  margin-top: 18px;
-  color: var(--ink-soft);
-  font-size: 15px;
-}
-.failure { color: #C2446E; font-weight: 800; }
-
-.version-line {
+.hub-tab {
+  flex: 1;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 28px 0 24px;
-  font: 800 clamp(2rem, 4.5vw, 3.1rem) "Baloo 2", "Nunito", sans-serif;
-  letter-spacing: .01em;
-  line-height: 1;
-}
-
-.pill {
-  flex: none;
-  color: #fff;
-  background: linear-gradient(100deg, var(--sky), var(--sky-deep));
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  padding: 10px 14px;
   border-radius: var(--r-pill);
-  padding: 5px 10px;
-  font: 700 10px "DM Mono", monospace;
-  letter-spacing: .08em;
-  box-shadow: 0 2px 8px rgba(79, 169, 209, .35);
+  font: 800 13.5px "Baloo 2", "Nunito", sans-serif;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  touch-action: manipulation;
 }
 
-dl {
+.hub-tab.active {
+  background: #fff;
+  color: var(--ink-primary);
+  box-shadow: 0 4px 14px rgba(100, 75, 140, 0.12);
+}
+
+.tab-icon {
+  font-size: 15px;
+}
+
+.tab-badge {
+  font: 700 9px "DM Mono", monospace;
+  padding: 2px 6px;
+  border-radius: var(--r-pill);
+}
+
+/* 双面板网格布局 */
+.hub-panels {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin: 0 0 26px;
-}
-dl div { min-width: 0; }
-dt {
-  color: var(--ink-soft);
-  font: 700 10px "DM Mono", monospace;
-  letter-spacing: .08em;
-  margin-bottom: 5px;
-}
-dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--ink);
-  /* 元数据行统一为两行高（36px = 13px×2 行），保证两卡 dl 等高，按钮与注释行对齐 */
-  min-height: 36px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(18px, 3vw, 26px);
+  align-items: stretch;
+  min-width: 0;
 }
 
-.download {
+/* 面板主体卡片 */
+.hub-panel {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+  padding: clamp(22px, 4vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hub-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hub-panel.panel-apk {
+  border-top: 4px solid var(--sky-main);
+}
+
+.hub-panel.panel-trans {
+  border-top: 4px solid var(--pink-main);
+}
+
+.panel-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 420px;
-  padding: 15px 20px;
-  color: #fff;
-  background: linear-gradient(100deg, var(--sky), var(--sky-deep));
-  text-decoration: none;
-  font: 800 17px "Baloo 2", "Nunito", sans-serif;
-  border-radius: var(--r-pill);
-  box-shadow: 0 6px 16px rgba(79, 169, 209, .35);
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.download:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(79, 169, 209, .50); }
-.download b { font-size: 22px; line-height: 0; color: var(--sun); }
-
-.checksum {
-  margin: 16px 0 0;
-  color: var(--ink-soft);
-  font: 500 11px "DM Mono", monospace;
-  overflow-wrap: anywhere;
-}
-.checksum code { color: var(--ink); font-weight: 500; }
-
-/* ---------- 翻译数据卡片（樱花粉） ---------- */
-.trans-pill {
-  background: linear-gradient(100deg, var(--sakura), var(--sakura-deep));
-  box-shadow: 0 2px 8px rgba(247, 122, 178, .35);
+  margin-bottom: 18px;
 }
 
-.trans-download {
-  background: linear-gradient(100deg, var(--sakura), var(--sakura-deep));
-  box-shadow: 0 6px 16px rgba(247, 122, 178, .35);
-}
-.trans-download:hover { box-shadow: 0 10px 24px rgba(247, 122, 178, .50); }
-
-/* ---------- notes ---------- */
-.notes {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
-  margin-top: 34px;
-}
-.notes article {
-  display: flex;
-  gap: 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--r-md);
-  padding: 18px 20px;
-  box-shadow: var(--shadow);
-}
-.notes article:nth-child(1) { border-top: 4px solid var(--sky); }
-.notes article:nth-child(2) { border-top: 4px solid var(--sakura); }
-.notes b {
-  flex: none;
-  color: var(--sakura-deep);
-  font: 800 17px "Baloo 2", "Nunito", sans-serif;
-}
-.notes article:nth-child(1) b { color: var(--sky-deep); }
-.notes p { margin: 2px 0 0; color: var(--ink-soft); line-height: 1.65; font-size: 14px; }
-
-/* ---------- footer ---------- */
-footer {
-  display: flex;
-  justify-content: center;
+.panel-meta-tag {
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 24px;
-  border-top: 1px solid var(--line);
-  color: var(--ink-soft);
-  font: 500 10px "DM Mono", monospace;
-  letter-spacing: .14em;
+  gap: 7px;
+  font: 700 10.5px "DM Mono", monospace;
+  letter-spacing: 0.1em;
+  color: var(--ink-secondary);
 }
-footer .star { font-size: 11px; color: var(--sun); animation-delay: .8s; }
 
-/* ---------- 响应式 ---------- */
-@media (max-width: 600px) {
-  main { width: min(100% - 28px, 1080px); padding-top: 20px; }
-  nav { margin-bottom: 40px; flex-wrap: wrap; }
-  .hero { margin-bottom: 44px; }
-  h1 { font-size: clamp(2.4rem, 12vw, 3.2rem); }
-  .star-1 { right: 2%; }
-  .star-2 { display: none; }
-  .cards { grid-template-columns: 1fr; }
-  dl, .notes { grid-template-columns: 1fr; gap: 14px; }
-  .release-card, .trans-card { padding: 22px; padding-top: 64px; }
-  footer { font-size: 9px; gap: 10px; }
+.tag-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+.tag-dot.sky {
+  background: var(--sky-main);
+  box-shadow: 0 0 6px var(--sky-glow);
+}
+.tag-dot.pink {
+  background: var(--pink-main);
+  box-shadow: 0 0 6px var(--pink-glow);
+}
+
+.panel-star {
+  color: var(--gold-main);
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+/* 加载状态与 Spinner */
+.card-state {
+  margin: 28px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--ink-secondary);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(146, 138, 168, 0.2);
+  border-top-color: var(--sky-main);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  flex: none;
+}
+
+.panel-trans .spinner {
+  border-top-color: var(--pink-main);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.card-state.failure {
+  color: #D32F2F;
+  font-weight: 700;
+}
+.card-state.failure .spinner {
+  display: none;
+}
+
+/* 版本与胶囊行 */
+.version-badge-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.version-tag {
+  font: 800 clamp(2.2rem, 5.5vw, 3.1rem)/1 "Baloo 2", "Nunito", sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+}
+
+.pill {
+  font: 700 10px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: var(--r-pill);
+  vertical-align: middle;
+}
+
+.pill-sky {
+  color: #01579B;
+  background: var(--sky-light);
+  border: 1px solid rgba(60, 165, 219, 0.35);
+}
+
+.pill-pink {
+  color: #880E4F;
+  background: var(--pink-light);
+  border: 1px solid rgba(250, 107, 157, 0.35);
+}
+
+/* 3 格元数据磁贴网格 */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 1.8vw, 12px);
+  margin-bottom: 22px;
+}
+
+.meta-item {
+  background: var(--bg-tile);
+  border: 1px solid rgba(225, 215, 245, 0.6);
+  border-radius: var(--r-md);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.meta-label {
+  font: 700 9.5px "DM Mono", monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+  margin-bottom: 3px;
+}
+
+.meta-value {
+  font-size: clamp(12px, 2.6vw, 13.5px);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+/* 行动按钮 */
+.action-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 22px;
+  border-radius: var(--r-pill);
+  text-decoration: none;
+  color: #fff;
+  font: 800 clamp(15.5px, 3.6vw, 17px) "Baloo 2", "Nunito", sans-serif;
+  letter-spacing: 0.02em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.btn-sky {
+  background: var(--sky-gradient);
+  box-shadow: 0 6px 18px var(--sky-glow);
+}
+
+.btn-pink {
+  background: var(--pink-gradient);
+  box-shadow: 0 6px 18px var(--pink-glow);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+.btn-sky:hover {
+  box-shadow: 0 10px 24px rgba(60, 165, 219, 0.5);
+}
+.btn-pink:hover {
+  box-shadow: 0 10px 24px rgba(250, 107, 157, 0.5);
+}
+
+.action-btn:active {
+  transform: scale(0.975);
+  filter: brightness(0.96);
+}
+
+.btn-icon {
+  font-size: 20px;
+  line-height: 0;
+  color: #FFF3CC;
+  transition: transform 0.2s ease;
+}
+
+.action-btn:hover .btn-icon,
+.action-btn:active .btn-icon {
+  transform: translateY(2px);
+}
+
+/* 校验码与来源提示行 */
+.checksum-container {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--ink-secondary);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.checksum-label {
+  font: 700 10px "DM Mono", monospace;
+  color: var(--ink-tertiary);
+  flex: none;
+}
+
+.copyable-hash {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-primary);
+  background: var(--bg-tile);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--r-sm);
+  padding: 3px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+  min-width: 0;
+  flex: 1;
+}
+
+.copyable-hash:hover {
+  border-color: var(--sky-main);
+  background: #E8E2F5;
+}
+
+.copyable-hash:active {
+  background: #DCD4EF;
+}
+
+.upstream-text {
+  font-size: 11px;
+}
+.upstream-text code {
+  font-family: "DM Mono", monospace;
+  color: var(--pink-main);
+  font-weight: 700;
+}
+
+/* ---------- 3 步配置导引区 (Guide Section) ---------- */
+.guide-section {
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--r-xl);
+  padding: clamp(24px, 4.5vw, 36px);
+  box-shadow: var(--shadow-md);
+}
+
+.section-title-row {
+  margin-bottom: 24px;
+}
+
+.section-title {
+  margin: 0 0 4px;
+  font: 800 clamp(1.4rem, 4vw, 1.8rem) "Baloo 2", "Nunito", sans-serif;
+  color: var(--ink-primary);
+}
+
+.section-subtitle {
+  font-size: 13.5px;
+  color: var(--ink-tertiary);
+  font-weight: 600;
+}
+
+.guide-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2.5vw, 20px);
+}
+
+.step-card {
+  background: var(--bg-tile);
+  border: 1px solid rgba(225, 215, 245, 0.7);
+  border-radius: var(--r-lg);
+  padding: clamp(16px, 3vw, 22px);
+  display: flex;
+  flex-direction: column;
+}
+
+.step-card.highlight {
+  background: #FFF8FA;
+  border-color: rgba(250, 107, 157, 0.4);
+}
+
+.step-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font: 800 10px "DM Mono", monospace;
+  letter-spacing: 0.08em;
+  color: var(--sky-main);
+  background: rgba(60, 165, 219, 0.12);
+  padding: 3px 8px;
+  border-radius: var(--r-pill);
+  margin-bottom: 12px;
+}
+
+.step-badge.pink {
+  color: var(--pink-main);
+  background: rgba(250, 107, 157, 0.12);
+}
+
+.step-title {
+  margin: 0 0 8px;
+  font: 800 16px "Baloo 2", "Nunito", sans-serif;
+  color: var(--ink-primary);
+}
+
+.step-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--ink-secondary);
+  flex: 1;
+}
+
+/* 终端样式地址复制框 */
+.code-copy-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  background: #fff;
+  border: 1.5px solid rgba(250, 107, 157, 0.3);
+  border-radius: var(--r-md);
+  padding: 6px 8px 6px 12px;
+  box-shadow: 0 2px 8px rgba(250, 107, 157, 0.08);
+}
+
+.code-url {
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-primary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.btn-copy-chip {
+  flex: none;
+  background: linear-gradient(135deg, #FF82B2, #FA6B9D);
+  border: none;
+  color: #fff;
+  font: 800 11px "Baloo 2", "Nunito", sans-serif;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(250, 107, 157, 0.3);
+  transition: all 0.15s ease;
+  touch-action: manipulation;
+}
+
+.btn-copy-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(250, 107, 157, 0.45);
+}
+
+.btn-copy-chip:active {
+  transform: scale(0.95);
+}
+
+.btn-copy-chip.copied {
+  background: var(--mint-main);
+  box-shadow: 0 2px 8px rgba(39, 174, 96, 0.4);
+}
+
+/* ---------- 复制成功轻提示 (Toast) ---------- */
+.toast {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  left: 50%;
+  transform: translateX(-50%) translateY(40px);
+  background: var(--ink-primary);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: var(--r-pill);
+  font: 700 13px "Baloo 2", "Nunito", sans-serif;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 24px rgba(43, 35, 71, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.25s ease;
+  z-index: 9999;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ---------- 页脚 ---------- */
+.site-footer {
+  border-top: 1px solid rgba(225, 215, 245, 0.6);
+  padding: 28px 16px max(28px, env(safe-area-inset-bottom, 28px));
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font: 600 10.5px "DM Mono", monospace;
+  letter-spacing: 0.14em;
+  color: var(--ink-tertiary);
+}
+
+.footer-star {
+  color: var(--gold-main);
+  font-size: 11px;
+}
+
+/* ---------- 移动端响应式 (Mobile Optimization) ---------- */
+@media (max-width: 860px) {
+  .guide-steps {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 720px) {
+  .header-actions .edge-status {
+    display: none;
+  }
+
+  .hub-tab-bar {
+    display: flex;
+  }
+
+  .hub-panels {
+    grid-template-columns: 1fr;
+  }
+
+  /* 移动端通过标签栏聚焦激活的面板 */
+  .hub-panel {
+    display: none;
+    border-radius: var(--r-lg);
+    padding: 20px 18px 22px;
+  }
+
+  .hub-panel.active {
+    display: flex;
+  }
+
+  .guide-section {
+    padding: 20px 18px;
+    border-radius: var(--r-lg);
+  }
+
+  .code-copy-box {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .code-url {
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  .btn-copy-chip {
+    align-self: flex-end;
+    padding: 5px 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    width: calc(100% - 24px);
+    padding-top: 18px;
+  }
+
+  .hero-title {
+    font-size: 2.3rem;
+  }
+
+  .meta-grid {
+    gap: 6px;
+  }
+  .meta-item {
+    padding: 8px;
+  }
+  .meta-value {
+    font-size: 11.5px;
+    min-height: 28px;
+  }
+
+  .action-btn {
+    padding: 13px 18px;
+    min-height: 48px;
+  }
 }
 
 /* ---------- 无障碍：减少动效 ---------- */

@@ -12,6 +12,68 @@ function bytes(value) {
   return `${(value / 1024 ** index).toFixed(index < 2 ? 0 : 2)} ${units[index]}`;
 }
 
+let toastTimeout;
+function showToast(message) {
+  if (typeof document === "undefined" || !document.body) return;
+  let toast = document.querySelector(".toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.className = "toast";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2000);
+}
+
+async function copyText(text, button, successMsg) {
+  let copied = false;
+  try {
+    if (navigator?.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      copied = true;
+    }
+  } catch {
+    // fallback to execCommand
+  }
+
+  if (!copied && typeof document !== "undefined") {
+    try {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      textarea.style.top = "0";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      copied = document.execCommand("copy");
+      textarea.remove();
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (copied) {
+    if (button) {
+      const originalText = button.textContent;
+      button.textContent = "已复制";
+      button.classList.add("copied");
+      setTimeout(() => {
+        button.textContent = originalText;
+        button.classList.remove("copied");
+      }, 1800);
+    }
+    showToast(successMsg || "已复制到剪贴板");
+  } else {
+    showToast("复制失败，请手动长按复制");
+  }
+}
+
 async function loadRelease() {
   try {
     const response = await fetch("/api/releases/latest", { headers: { Accept: "application/json" } });
@@ -23,7 +85,14 @@ async function loadRelease() {
     document.querySelector("#published").textContent = release.publishedAt
       ? new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium" }).format(new Date(release.publishedAt))
       : "未知";
-    document.querySelector("#checksum").textContent = release.asset.sha256 || "GitHub 未提供";
+    const checksumEl = document.querySelector("#checksum");
+    const sha = release.asset.sha256;
+    if (checksumEl) {
+      checksumEl.textContent = sha || "GitHub 未提供";
+      if (sha) {
+        checksumEl.onclick = () => copyText(sha, null, "已复制 SHA-256 校验和");
+      }
+    }
     document.querySelector("#download").href = release.downloadUrl;
     state.hidden = true;
     details.hidden = false;
@@ -55,4 +124,37 @@ async function loadTransData() {
   }
 }
 
+function initTabs() {
+  if (typeof document === "undefined" || !document.querySelectorAll) return;
+  const tabs = document.querySelectorAll(".hub-tab");
+  const panels = document.querySelectorAll(".hub-panel");
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const targetId = tab.getAttribute("data-target");
+      tabs.forEach((t) => {
+        const isCurrent = t === tab;
+        t.classList.toggle("active", isCurrent);
+        t.setAttribute("aria-selected", isCurrent ? "true" : "false");
+      });
+      panels.forEach((p) => {
+        p.classList.toggle("active", p.id === targetId);
+      });
+    });
+  });
+}
+
+function initCopyEvents() {
+  const copyBtn = document.querySelector("#copy-url-btn");
+  const urlEl = document.querySelector("#trans-api-url");
+  if (copyBtn && urlEl) {
+    copyBtn.addEventListener("click", () => {
+      copyText(urlEl.textContent.trim(), copyBtn, "已复制热更新服务器地址");
+    });
+  }
+}
+
+initTabs();
+initCopyEvents();
 Promise.allSettled([loadRelease(), loadTransData()]);
