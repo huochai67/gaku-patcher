@@ -11,6 +11,8 @@ export interface GithubAsset {
   content_type: string;
   browser_download_url: string;
   digest: string | null;
+  created_at?: string;
+  updated_at?: string;
   [key: string]: unknown;
 }
 

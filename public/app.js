@@ -41,7 +41,7 @@ async function loadTransData() {
     const asset = (release.assets || []).find((item) => item.name === TRANS_ASSET_NAME);
     if (!asset) throw new Error("Translation asset missing");
     document.querySelector("#trans-version").textContent = release.tag_name || "nightly";
-    const rawDate = release.published_at || release.updated_at;
+    const rawDate = asset.updated_at || asset.created_at || release.updated_at || release.published_at;
     document.querySelector("#trans-date").textContent = rawDate
       ? new Intl.DateTimeFormat("zh-CN", { dateStyle: "medium" }).format(new Date(rawDate))
       : "未知";

@@ -23,6 +23,8 @@ const releaseFixture: GithubRelease = {
       content_type: "application/zip",
       browser_download_url: ASSET_URL,
       digest: null,
+      created_at: "2026-08-08T21:20:00Z",
+      updated_at: "2026-08-08T21:23:32Z",
     },
     {
       name: "readme.txt",
@@ -161,6 +163,7 @@ describe("GET /api/gkms_trans_data", () => {
       size: 2048,
       content_type: "application/zip",
       digest: null,
+      updated_at: "2026-08-08T21:23:32Z",
     });
     expect(body.assets[1]).toEqual(releaseFixture.assets[1]);
     expect(fetchMock).toHaveBeenCalledTimes(1);
