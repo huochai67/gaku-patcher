@@ -44,16 +44,19 @@ EXPECTED_VERSION_CODE=""
 
 for apk in "${APKS[@]}"; do
   echo "Verifying signature: $(basename "$apk")"
-  cert_output="$("$APKSIGNER_BIN" verify --print-certs "$apk")"
+  cert_output="$("$APKSIGNER_BIN" verify --print-certs "$apk" 2>&1)"
 
   mapfile -t digests < <(
     printf '%s\n' "$cert_output" \
-      | sed -nE 's/^Signer #[0-9]+ certificate SHA-256 digest: ([0-9a-fA-F]+)$/\1/p' \
+      | tr -d '\r' \
+      | sed -nE 's/^Signer[[:space:]].*certificate SHA-256 digest:[[:space:]]*([0-9a-fA-F:]+)[[:space:]]*$/\1/p' \
+      | tr -d ':' \
       | tr '[:upper:]' '[:lower:]'
   )
 
   if [ "${#digests[@]}" -eq 0 ]; then
     echo "No signer certificate SHA-256 found for $apk" >&2
+    printf '%s\n' "$cert_output" >&2
     exit 1
   fi
 
