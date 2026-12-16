@@ -49,7 +49,7 @@ for apk in "${APKS[@]}"; do
   mapfile -t digests < <(
     printf '%s\n' "$cert_output" \
       | tr -d '\r' \
-      | sed -nE 's/^Signer[[:space:]].*certificate SHA-256 digest:[[:space:]]*([0-9a-fA-F:]+)[[:space:]]*$/\1/p' \
+      | sed -nE 's/^((V[0-9.]+[[:space:]]+)?Signer[[:space:]#(:].*)certificate SHA-256 digest:[[:space:]]*([0-9a-fA-F:]+)[[:space:]]*$/\3/p' \
       | tr -d ':' \
       | tr '[:upper:]' '[:lower:]'
   )
