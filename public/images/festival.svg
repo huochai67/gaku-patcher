@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 440" preserveAspectRatio="none">
+  <defs>
+    <path id="light" d="M0-22Q1-2 16 0 1 2 0 22-1 2-16 0-1-2 0-22Z"/>
+    <path id="star" d="m.3-20 5.4 13 14 1-10.5 9 3.7 14L0 9l-12.9 8 3.7-14-10.5-9 14-1Z"/>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="white"/></pattern>
+    <linearGradient id="streak"><stop stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity=".9"/></linearGradient>
+  </defs>
+  <path d="M1210 0h230v160Z" fill="url(#dots)" opacity=".56"/>
+  <path d="M-40 194 204 0H98L-50 92ZM495 411 1041 0H930Z" fill="white" opacity=".28"/>
+  <path d="M500 439 1030 0h11L523 440Z" fill="white" opacity=".45"/>
+  <path d="M710 446C1190 385 1467 187 1438 106c-32-90-388-31-529 6" stroke="url(#streak)" stroke-width="2.4" fill="none"/>
+  <path d="M504 397C723 422 1239 257 1491 33M1247 40l87-67" stroke="white" stroke-width="1.5" opacity=".7" fill="none"/>
+  <g fill="#ffcb2c">
+    <use href="#light" transform="translate(41 154) rotate(-13) scale(.85)"/>
+    <use href="#light" transform="translate(754 52) rotate(10) scale(1.1)"/>
+    <use href="#star" transform="translate(1377 249) rotate(16) scale(.77)" stroke="white" stroke-width="3.5"/>
+    <path d="m84 272 24-19-8 19ZM1052 47l9-21 8 5-11 18ZM1382 25l20-17 5 12-19 9Z"/>
+  </g>
+  <g fill="white">
+    <use href="#light" transform="translate(785 64) scale(.57)"/>
+    <use href="#light" transform="translate(659 184) rotate(8) scale(.85)"/>
+    <use href="#light" transform="translate(1341 153) rotate(-13) scale(1.35)"/>
+    <use href="#light" transform="translate(1368 134) scale(.6)"/>
+    <use href="#light" transform="translate(1113 64) scale(.55)"/>
+    <path d="m693 15 6 16-7 2-8-21Zm682 302 45-41-25 35Z"/>
+  </g>
+  <path d="m29 71 32 8-5 13-23-10Zm566-57-11 24-9-4 8-24Zm574 45 9-22 9 4-13 22Zm155 156 17-19 8 5-17 18Z" fill="#ff677a"/>
+  <path d="m26 325 18-20 12 2-19 23Zm423-275 9-15 8 3-5 12Zm203 64 14-22 8 4-17 21Z" fill="#41c3fd"/>
+  <path d="m104 20 11 19-9 7-8-22Zm530 271 9-16 8 5-10 17ZM1267 72l23-20 4 9-24 16Z" fill="#40dcca"/>
+</svg>

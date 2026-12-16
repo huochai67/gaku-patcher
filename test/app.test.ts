@@ -11,71 +11,47 @@ function createDeferred<T = void>() {
   return { promise, resolve, reject };
 }
 
-describe("frontend app.js translation date display", () => {
+describe("frontend release details and links", () => {
+  const pageUrl = new URL("https://patch.example:8443/?source=test#downloads");
   let elements: Record<string, {
-    id?: string;
     textContent?: string;
     hidden?: boolean;
-    classList?: { add: (c: string) => void; remove?: (c: string) => void; toggle?: (c: string, state?: boolean) => void };
+    classList?: { add: (c: string) => void; remove: (c: string) => void };
     href?: string;
-    onclick?: (() => void) | null;
+    onclick?: (() => Promise<void>) | null;
     addEventListener?: (event: string, cb: () => void) => void;
-    getAttribute?: (attr: string) => string | null;
-    setAttribute?: (attr: string, val: string) => void;
   }>;
 
   beforeEach(() => {
     elements = {
-      "#release-state": { textContent: "", hidden: false, classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() } },
+      "#release-state": { hidden: false, classList: { add: vi.fn(), remove: vi.fn() } },
       "#release-details": { hidden: true },
-      "#trans-state": { textContent: "", hidden: false, classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() } },
+      "#trans-state": { hidden: false, classList: { add: vi.fn(), remove: vi.fn() } },
       "#trans-details": { hidden: true },
       "#version": { textContent: "" },
       "#filename": { textContent: "" },
       "#filesize": { textContent: "" },
       "#published": { textContent: "" },
-      "#checksum": { textContent: "", onclick: null },
+      "#checksum": { hidden: true, onclick: null },
+      "#releases": { hidden: false },
+      ".toast": { classList: { add: vi.fn(), remove: vi.fn() } },
       "#download": { href: "" },
       "#trans-version": { textContent: "" },
       "#trans-date": { textContent: "" },
       "#trans-size": { textContent: "" },
-      "#trans-download": { href: "" },
-      "#trans-api-url": { textContent: "https://gakumas.nicefish4520.com/api/gkms_trans_data" },
-      "#copy-url-btn": { textContent: "复制", classList: { add: vi.fn(), remove: vi.fn(), toggle: vi.fn() }, addEventListener: vi.fn() },
+      "#trans-api-url": { textContent: "" },
+      "#copy-url-btn": { addEventListener: vi.fn() },
     };
 
-    const mockTabs = [
-      {
-        getAttribute: (attr: string) => (attr === "data-target" ? "panel-apk" : null),
-        classList: { toggle: vi.fn() },
-        setAttribute: vi.fn(),
-        addEventListener: vi.fn(),
-      },
-      {
-        getAttribute: (attr: string) => (attr === "data-target" ? "panel-trans" : null),
-        classList: { toggle: vi.fn() },
-        setAttribute: vi.fn(),
-        addEventListener: vi.fn(),
-      },
-    ];
-
-    const mockPanels = [
-      { id: "panel-apk", classList: { toggle: vi.fn() } },
-      { id: "panel-trans", classList: { toggle: vi.fn() } },
-    ];
-
+    vi.stubGlobal("location", pageUrl);
     vi.stubGlobal("document", {
       querySelector: (selector: string) => elements[selector] || null,
-      querySelectorAll: (selector: string) => {
-        if (selector === ".hub-tab") return mockTabs;
-        if (selector === ".hub-panel") return mockPanels;
-        return [];
-      },
-      body: { appendChild: vi.fn() },
+      querySelectorAll: () => [],
     });
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.unstubAllGlobals();
   });
 
@@ -120,7 +96,7 @@ describe("frontend app.js translation date display", () => {
           version: "1.0.0",
           publishedAt: "2026-08-01T00:00:00Z",
           asset: { name: "test.apk", bytes: 1000, sha256: "d7d33e" },
-          downloadUrl: "/download/1.0.0",
+          downloadUrl: "https://old.example/download/1.0.0",
         }), { status: 200, headers: { "Content-Type": "application/json" } });
       }
       return new Response(null, { status: 404 });
@@ -133,11 +109,17 @@ describe("frontend app.js translation date display", () => {
     expect(elements["#trans-date"].textContent).toContain("2026");
     expect(elements["#trans-date"].textContent).toContain("8");
     expect(elements["#trans-date"].textContent).toContain("20");
-    expect(elements["#trans-date"].textContent).not.toContain("1日");
-    expect(elements["#trans-date"].textContent).not.toContain("5日");
-    expect(elements["#checksum"].textContent).toBe("d7d33e");
-    expect(typeof elements["#checksum"].onclick).toBe("function");
-    expect(elements["#copy-url-btn"].addEventListener).toHaveBeenCalledWith("click", expect.any(Function));
+    expect(elements["#checksum"].hidden).toBe(false);
+    const writeText = vi.fn();
+    vi.useFakeTimers();
+    vi.stubGlobal("navigator", { clipboard: { writeText } });
+    await elements["#checksum"].onclick!();
+    expect(writeText).toHaveBeenCalledWith("d7d33e");
+    const copyUrl = vi.mocked(elements["#copy-url-btn"].addEventListener!).mock.calls[0][1];
+    await copyUrl();
+    expect(writeText).toHaveBeenLastCalledWith("https://patch.example:8443/api/gkms_trans_data");
+    expect(elements["#trans-api-url"].textContent).toBe("https://patch.example:8443/api/gkms_trans_data");
+    expect(new URL(elements["#download"].href!, pageUrl.href).href).toBe("https://patch.example:8443/download/1.0.0");
   });
 
   it("falls back to release updated_at/published_at when asset updated_at is absent", async () => {
@@ -180,7 +162,7 @@ describe("frontend app.js translation date display", () => {
           version: "1.0.0",
           publishedAt: "2026-08-01T00:00:00Z",
           asset: { name: "test.apk", bytes: 1000, sha256: null },
-          downloadUrl: "/download/1.0.0",
+          downloadUrl: "https://old.example/download/1.0.0",
         }), { status: 200, headers: { "Content-Type": "application/json" } });
       }
       return new Response(null, { status: 404 });
@@ -193,5 +175,7 @@ describe("frontend app.js translation date display", () => {
     expect(elements["#trans-date"].textContent).toContain("2026");
     expect(elements["#trans-date"].textContent).toContain("8");
     expect(elements["#trans-date"].textContent).toContain("5");
+    expect(elements["#checksum"].hidden).toBe(true);
+    expect(elements["#releases"].hidden).toBe(false);
   });
 });

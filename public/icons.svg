@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="github" viewBox="0 0 24 24">
+    <path stroke="none" fill="currentColor" d="M12 .7A11.6 11.6 0 0 0 8.33 23.3c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.03 1.78 2.71 1.27 3.37.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.28-5.29-5.73 0-1.27.46-2.3 1.2-3.11-.12-.29-.52-1.47.12-3.06 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.82 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.59.24 2.77.12 3.06.75.81 1.2 1.84 1.2 3.11 0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.07.79 2.15v3.19c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+  </symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="m12 1 3.32 7.12L23 9.2l-5.6 5.5L18.8 23 12 19.1 5.2 23l1.4-8.3L1 9.2l7.68-1.08Z"/></symbol>
+  <symbol id="android" viewBox="0 0 24 24">
+    <path d="M7.6 9 5 4.6M16.4 9 19 4.6" stroke-width="1.5"/>
+    <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M.4 18.4a11.64 11.64 0 0 1 23.2 0ZM7 12.2a1.14 1.14 0 1 0 .01 2.28A1.14 1.14 0 0 0 7 12.2Zm10 0a1.14 1.14 0 1 0 .01 2.28A1.14 1.14 0 0 0 17 12.2Z"/>
+  </symbol>
+  <symbol id="translate" viewBox="0 0 24 24">
+    <path d="M2 5h12M8 2v3m3.5 0c-.8 5-4.1 9.2-9 11.3M4.2 8.4c1.2 2.8 3.4 5 6.3 6.4M12 21l5.3-12L22 21m-8-4h6"/>
+  </symbol>
+  <symbol id="zap" viewBox="0 0 24 24"><path d="M14 2 3.5 14H11l-1 8 10.5-12H13Z"/></symbol>
+  <symbol id="cloud" viewBox="0 0 24 24"><path d="M6 18a5 5 0 0 1-.7-9.9 7 7 0 0 1 13.5 1.1 4.5 4.5 0 0 1-.3 8.8M12 12v9m-3-3 3 3 3-3"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="tag" viewBox="0 0 24 24"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3H12l9 9a2 2 0 0 1 0 2.8L14.8 21a2 2 0 0 1-2.8 0l-9-9Z"/><circle cx="8" cy="8" r="1"/></symbol>
+  <symbol id="size" viewBox="0 0 24 24"><path d="m3 6 9-4 9 4v12l-9 4-9-4Zm0 0 9 4 9-4m-9 4v12M7.5 4l9 4"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4m8-4v4"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v7h7M8 13h8m-8 4h5"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12.5" height="12.5" rx="2.5"/><path d="M15.5 5.5A2.5 2.5 0 0 0 13 3H5.5A2.5 2.5 0 0 0 3 5.5V13a2.5 2.5 0 0 0 2.5 2.5"/></symbol>
+  <symbol id="link" viewBox="0 0 24 24"><path d="M9.5 14.5a5 5 0 0 0 7.1 0l3.6-3.6a5 5 0 0 0-7.1-7.1l-2 2m3.4 3.7a5 5 0 0 0-7.1 0l-3.6 3.6a5 5 0 0 0 7.1 7.1l2-2"/></symbol>
+  <symbol id="retry" viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-.6 6M20 4v6h-6"/></symbol>
+</svg>

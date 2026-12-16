@@ -3,203 +3,176 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#FAF6FF" />
-    <meta name="description" content="学园偶像大师 Gakumas 嵌入式 Localify 汉化 APK 补丁与每日 Nightly 翻译数据自动分发" />
-    <title>Gaku Patcher · 学园偶像汉化补丁</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="学园偶像大师汉化补丁下载：内嵌 Localify 的 Android 安装包、每日翻译数据包和热更新配置指南。" />
+    <title>Gaku Patcher · 学园偶像大师汉化补丁</title>
+    <link rel="icon" href="/images/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
   </head>
-  <body>
-    <div class="glow-bg" aria-hidden="true">
-      <div class="blob blob-1"></div>
-      <div class="blob blob-2"></div>
-      <div class="blob blob-3"></div>
-    </div>
-
+  <body id="top">
     <header class="site-header">
-      <div class="header-container">
-        <a class="brand" href="/" aria-label="Gaku Patcher 首页">
-          <span class="brand-star" aria-hidden="true">★</span>
-          <span class="brand-name">GAKU<em>PATCHER</em></span>
+      <div class="wrap header-bar">
+        <a class="brand" href="#top" aria-label="Gaku Patcher 首页">
+          <img src="/images/mark.svg" width="52" height="43" alt="" />
+          <span>GAKU<b>PATCHER</b></span>
         </a>
-        <div class="header-actions">
-          <span class="edge-status" title="Cloudflare Edge 分发网络"><span class="status-dot"></span>边缘加速</span>
-          <a class="nav-api-btn" href="/api/releases/latest" target="_blank" rel="noopener">Release API</a>
-        </div>
+        <nav aria-label="站内导航">
+          <a href="#downloads" aria-current="location">资源下载</a>
+          <a href="#guide">安装指南</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+        <a class="github" href="https://github.com/huochai67/gaku-patcher" target="_blank" rel="noopener" aria-label="GitHub 项目仓库">
+          <svg aria-hidden="true"><use href="/icons.svg#github" /></svg>
+          <span>GitHub</span>
+          <svg aria-hidden="true"><use href="/icons.svg#external" /></svg>
+        </a>
       </div>
     </header>
 
-    <main class="main-content">
-      <section class="hero-section">
-        <div class="hero-badge">
-          <span class="star-icon" aria-hidden="true">★</span>
-          <span>GAKUMAS LOCALIFY PATCH HUB</span>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="wrap hero-content">
+          <div class="intro">
+            <div class="headline">
+              <p class="edition"><svg aria-hidden="true"><use href="/icons.svg#star" /></svg>GAKUMAS LOCALIFY</p>
+              <h1 id="title">学园偶像大师<span>汉化补丁</span></h1>
+            </div>
+            <ul class="features">
+              <li><svg aria-hidden="true"><use href="/icons.svg#android" /></svg>Android</li>
+              <li><svg aria-hidden="true"><use href="/icons.svg#zap" /></svg>边缘加速</li>
+              <li><svg aria-hidden="true"><use href="/icons.svg#cloud" /></svg>断点续传</li>
+            </ul>
+          </div>
+          <div class="lineup">
+            <img id="poster" src="/images/saki.webp" alt="月村手毬、花海咲季、藤田琴音" width="1600" height="960" fetchpriority="high" />
+            <div class="switcher" role="group" aria-label="切换看板角色">
+              <button type="button" data-step="-1" aria-label="上一组角色"><svg aria-hidden="true"><use href="/icons.svg#chevron" /></svg></button>
+              <span aria-live="polite" aria-atomic="true"><b id="slide-number">01</b> / 04</span>
+              <button type="button" data-step="1" aria-label="下一组角色"><svg aria-hidden="true"><use href="/icons.svg#chevron" /></svg></button>
+            </div>
+          </div>
         </div>
-        <h1 class="hero-title">
-          学园偶像 <span class="gradient-text">汉化补丁</span>
-        </h1>
-        <p class="hero-desc">
-          全自动构建的内嵌式 Localify APK 与每日热更翻译数据。由边缘网络流式代理，支持断点续传与高速分发。
-        </p>
       </section>
 
-      <!-- 核心补丁与数据分发展台 -->
-      <section class="hub-container" aria-label="下载与资源中心">
-        <!-- 移动端选项卡切换栏 -->
-        <div class="hub-tab-bar" role="tablist" aria-label="资源分类">
-          <button type="button" role="tab" class="hub-tab active" id="tab-apk" aria-selected="true" aria-controls="panel-apk" data-target="panel-apk">
-            <span class="tab-icon">📱</span>
-            <span class="tab-title">内嵌版 APK</span>
-            <span class="tab-badge pill-sky">APP</span>
-          </button>
-          <button type="button" role="tab" class="hub-tab" id="tab-trans" aria-selected="false" aria-controls="panel-trans" data-target="panel-trans">
-            <span class="tab-icon">🌐</span>
-            <span class="tab-title">翻译数据包</span>
-            <span class="tab-badge pill-pink">NIGHTLY</span>
-          </button>
-        </div>
-
-        <div class="hub-panels">
-          <!-- 面板 1：APK 下载 -->
-          <article class="hub-panel panel-apk active" id="panel-apk" role="tabpanel" aria-labelledby="tab-apk">
-            <div class="panel-header">
-              <div class="panel-meta-tag">
-                <span class="tag-dot sky"></span>
-                <span>EMBEDDED APK RELEASE</span>
+      <div class="wrap content">
+        <section class="downloads" id="downloads" aria-label="资源下载">
+          <article class="resource apk" aria-labelledby="apk-title">
+            <div class="resource-head">
+              <div class="app-icon"><svg aria-hidden="true"><use href="/icons.svg#android" /></svg></div>
+              <div>
+                <h2 id="apk-title">内嵌版 APK <span class="badge">推荐</span></h2>
+                <p>已内置 Localify 汉化模块</p>
               </div>
-              <span class="panel-star" aria-hidden="true">★</span>
             </div>
-
-            <div id="release-state" class="card-state">
-              <span class="spinner" aria-hidden="true"></span>
-              <span class="state-text">正在取得最新构建...</span>
+            <div class="mascot"><img src="/images/mini-saki.webp" alt="" width="172" height="196" /></div>
+            <div id="release-state" class="state" role="status">
+              <span>正在获取最新版本…</span>
+              <span>暂时无法获取版本信息</span>
+              <button type="button" data-retry="apk"><svg aria-hidden="true"><use href="/icons.svg#retry" /></svg>重试</button>
             </div>
-
-            <div id="release-details" class="panel-body" hidden>
-              <div class="version-badge-row">
-                <div class="version-tag" id="version">--</div>
-                <span class="pill pill-sky">LOCALIFY 内嵌</span>
-              </div>
-
-              <div class="meta-grid">
-                <div class="meta-item">
-                  <span class="meta-label">安装包文件</span>
-                  <span class="meta-value" id="filename">--</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">文件大小</span>
-                  <span class="meta-value" id="filesize">--</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">构建发布</span>
-                  <span class="meta-value" id="published">--</span>
-                </div>
-              </div>
-
-              <a id="download" class="action-btn btn-sky" href="/download/latest">
-                <span class="btn-text">下载内嵌版 APK</span>
-                <span class="btn-icon" aria-hidden="true">↓</span>
-              </a>
-
-              <div class="checksum-container">
-                <span class="checksum-label">SHA-256</span>
-                <code id="checksum" class="copyable-hash" title="点击复制完整校验和">发布时计算</code>
-              </div>
+            <div id="release-details" class="metadata" hidden>
+              <span><svg aria-hidden="true"><use href="/icons.svg#tag" /></svg><b id="version"></b></span>
+              <span><svg aria-hidden="true"><use href="/icons.svg#size" /></svg><b id="filesize"></b></span>
+              <span><svg aria-hidden="true"><use href="/icons.svg#calendar" /></svg><b id="published"></b></span>
+            </div>
+            <a class="download" id="download" href="/download/latest">
+              <svg aria-hidden="true"><use href="/icons.svg#download" /></svg><span>下载 APK</span>
+            </a>
+            <div class="file-row">
+              <span><svg aria-hidden="true"><use href="/icons.svg#file" /></svg><span id="filename">Android 安装包</span></span>
+              <button type="button" id="checksum" hidden><svg aria-hidden="true"><use href="/icons.svg#copy" /></svg>复制 SHA-256</button>
+              <a id="releases" href="https://github.com/huochai67/gaku-patcher/releases" target="_blank" rel="noopener">发布记录<svg aria-hidden="true"><use href="/icons.svg#external" /></svg></a>
             </div>
           </article>
 
-          <!-- 面板 2：翻译数据 -->
-          <article class="hub-panel panel-trans" id="panel-trans" role="tabpanel" aria-labelledby="tab-trans">
-            <div class="panel-header">
-              <div class="panel-meta-tag">
-                <span class="tag-dot pink"></span>
-                <span>TRANSLATION DATA</span>
+          <article class="resource translation" aria-labelledby="trans-title">
+            <div class="resource-head">
+              <div class="app-icon"><svg aria-hidden="true"><use href="/icons.svg#translate" /></svg></div>
+              <div>
+                <h2 id="trans-title">翻译数据包 <span class="badge" lang="en">Nightly</span></h2>
+                <p>每日构建，供手动更新翻译使用</p>
               </div>
-              <span class="panel-star" aria-hidden="true">★</span>
             </div>
-
-            <div id="trans-state" class="card-state">
-              <span class="spinner" aria-hidden="true"></span>
-              <span class="state-text">正在寻找今天的翻译数据...</span>
+            <div class="mascot"><img src="/images/mini-temari.webp" alt="" width="172" height="196" /></div>
+            <div id="trans-state" class="state" role="status">
+              <span>正在获取翻译数据…</span>
+              <span>暂时无法获取翻译信息</span>
+              <button type="button" data-retry="translation"><svg aria-hidden="true"><use href="/icons.svg#retry" /></svg>重试</button>
             </div>
-
-            <div id="trans-details" class="panel-body" hidden>
-              <div class="version-badge-row">
-                <div class="version-tag" id="trans-version">--</div>
-                <span class="pill pill-pink">NIGHTLY 每夜更新</span>
-              </div>
-
-              <div class="meta-grid">
-                <div class="meta-item">
-                  <span class="meta-label">资源更新</span>
-                  <span class="meta-value" id="trans-date">--</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">数据大小</span>
-                  <span class="meta-value" id="trans-size">--</span>
-                </div>
-                <div class="meta-item">
-                  <span class="meta-label">文件类型</span>
-                  <span class="meta-value">ZIP 压缩包</span>
-                </div>
-              </div>
-
-              <a id="trans-download" class="action-btn btn-pink" href="/api/GakumasTranslationData.zip">
-                <span class="btn-text">下载翻译数据包</span>
-                <span class="btn-icon" aria-hidden="true">↓</span>
-              </a>
-
-              <div class="checksum-container">
-                <span class="checksum-label">上游源</span>
-                <span class="upstream-text">nightly 构建 · <code>huochai67/gkm_tl</code></span>
-              </div>
+            <div id="trans-details" class="metadata" hidden>
+              <span><svg aria-hidden="true"><use href="/icons.svg#tag" /></svg><b id="trans-version"></b></span>
+              <span><svg aria-hidden="true"><use href="/icons.svg#size" /></svg><b id="trans-size"></b></span>
+              <span><svg aria-hidden="true"><use href="/icons.svg#calendar" /></svg><b id="trans-date"></b></span>
+            </div>
+            <a class="download" id="trans-download" href="/api/GakumasTranslationData.zip">
+              <svg aria-hidden="true"><use href="/icons.svg#download" /></svg><span>下载翻译数据包</span>
+            </a>
+            <div class="file-row">
+              <span><svg aria-hidden="true"><use href="/icons.svg#file" /></svg><span>GakumasTranslationData.zip</span></span>
+              <a href="https://github.com/huochai67/gkm_tl" target="_blank" rel="noopener">huochai67/gkm_tl<svg aria-hidden="true"><use href="/icons.svg#external" /></svg></a>
             </div>
           </article>
-        </div>
-      </section>
+        </section>
 
-      <!-- 结构化安装与配置指引（替代原有的呆板卡片） -->
-      <section class="guide-section" aria-label="安装与配置流程">
-        <div class="section-title-row">
-          <h2 class="section-title">快速配置流程</h2>
-          <span class="section-subtitle">3 步开启自动汉化体验</span>
-        </div>
-
-        <div class="guide-steps">
-          <div class="step-card">
-            <div class="step-badge">STEP 01</div>
-            <h3 class="step-title">卸载官方版本</h3>
-            <p class="step-desc">为避免签名冲突，安装前请先卸载官方原版游戏客户端，或使用第三方独立包名版本。</p>
+        <section class="update" aria-labelledby="update-title">
+          <img src="/images/mini-kotone.webp" alt="" width="172" height="196" />
+          <div>
+            <h2 id="update-title">热更新地址</h2>
+            <p>填入 Localify 设置，自动同步翻译</p>
           </div>
-
-          <div class="step-card">
-            <div class="step-badge">STEP 02</div>
-            <h3 class="step-title">安装内嵌 APK</h3>
-            <p class="step-desc">点击上方按钮下载并安装 APK 补丁包，启动游戏完成基础游戏数据下载。</p>
+          <div class="address">
+            <svg aria-hidden="true"><use href="/icons.svg#link" /></svg>
+            <code id="trans-api-url"></code>
           </div>
+          <button type="button" id="copy-url-btn" aria-label="复制热更新服务器地址"><svg aria-hidden="true"><use href="/icons.svg#copy" /></svg>复制地址</button>
+        </section>
 
-          <div class="step-card highlight">
-            <div class="step-badge pink">STEP 03</div>
-            <h3 class="step-title">配置热更新地址</h3>
-            <p class="step-desc">在游戏内 Localify 设置中填入以下热更新服务器地址，即可自动同步每日翻译：</p>
-            <div class="code-copy-box">
-              <code id="trans-api-url" class="code-url">https://gakumas.nicefish4520.com/api/gkms_trans_data</code>
-              <button type="button" class="btn-copy-chip" id="copy-url-btn" aria-label="复制热更新服务器地址">
-                <span class="copy-text">复制地址</span>
-              </button>
-            </div>
+        <section class="guide" id="guide" aria-labelledby="guide-title">
+          <h2 class="section-title" id="guide-title">安装指南 <span lang="en">INSTALL GUIDE</span></h2>
+          <ol class="steps">
+            <li>
+              <h3>确认账号已绑定</h3>
+              <p>确认能找回游戏账号后，再卸载同包名的官方版本，避免签名冲突。</p>
+            </li>
+            <li>
+              <h3>安装内嵌版 APK</h3>
+              <p>在安卓设备上<a href="#downloads">下载安装包</a>并安装。首次启动游戏时，按提示下载游戏资源。</p>
+            </li>
+            <li>
+              <h3>开启翻译热更新</h3>
+              <p>复制上方的<a href="#update-title">热更新地址</a>，粘贴到游戏内 Localify 设置的热更新服务器地址栏。</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="faq" id="faq" aria-labelledby="faq-title">
+          <h2 class="section-title" id="faq-title">常见问题 <span lang="en">FAQ</span></h2>
+          <div class="questions">
+            <details>
+              <summary>需要同时下载 APK 和翻译数据包吗？</summary>
+              <p>不需要。首次使用时安装内嵌版 APK 并配置热更新地址即可。只有想手动更新翻译时，才需要单独下载 ZIP 数据包。</p>
+            </details>
+            <details>
+              <summary>游戏更新后，需要重新下载 APK 吗？</summary>
+              <p>游戏要求升级时，请下载新版内嵌 APK。热更新地址只同步翻译数据，不会更新游戏客户端。</p>
+            </details>
+            <details>
+              <summary>下载中断或安装包损坏怎么办？</summary>
+              <p>下载链接支持断点续传，可用支持续传的下载器继续下载。若发布页提供 SHA-256，可复制校验值，与本地 APK 的 SHA-256 比对；不一致时请重新下载。</p>
+            </details>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
-    <footer class="site-footer">
-      <div class="footer-content">
-        <span class="footer-brand">GAKU PATCHER</span>
-        <span class="footer-star" aria-hidden="true">★</span>
-        <span class="footer-tag">EDGE ACCELERATED DISTRIBUTION</span>
+    <footer class="wrap site-footer">
+      <div>
+        <strong>Gaku Patcher</strong> · 非官方汉化项目
+        <p><a href="https://gakuen.idolmaster-official.jp/" target="_blank" rel="noopener">学園アイドルマスター</a>™ &amp; ©Bandai Namco Entertainment Inc.</p>
       </div>
+      <a href="/api/releases/latest" target="_blank" rel="noopener">Release API <svg aria-hidden="true"><use href="/icons.svg#external" /></svg></a>
     </footer>
-
-    <script src="/app.js" defer></script>
+    <div class="toast" role="status"></div>
   </body>
 </html>
