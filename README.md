@@ -10,7 +10,7 @@ Worker 通过 Cloudflare 的 Git 集成自动部署，无需 GitHub Actions。
 2. 将仓库推送到 GitHub。
 3. 在 Cloudflare Dashboard 创建 Worker（名称 `gaku-patcher`），然后在 Worker 的 **Settings → Git integration** 中连接本仓库：
    - Cloudflare 会在每次 push 到默认分支时自动构建并部署（`wrangler deploy`）。
-   - 依赖会自动安装（`npm ci`）；本项目没有编译步骤，构建命令留空即可。
+   - Cloudflare 会根据 `pnpm-lock.yaml` 自动执行 `pnpm install --frozen-lockfile`；本项目没有编译步骤，构建命令留空即可。
    - 前端静态文件（`public/`）由 `[assets]` 绑定随 Worker 一起上传。
 4. 可选设置 Worker Secret `GITHUB_TOKEN`，降低 GitHub API 限流风险：`npx wrangler secret put GITHUB_TOKEN`。
 5. 手动运行 `Build embedded APK` 工作流以创建首个 Release。
