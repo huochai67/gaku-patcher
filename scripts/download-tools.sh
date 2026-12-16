@@ -21,4 +21,26 @@ verify_sha256 "a9cd40df818845456be6d696de6110c89edf4b0a0580cb83438ed6b25a366e67"
 
 # LSPatch does not publish a release checksum; the version and immutable asset are pinned.
 download "https://github.com/LSPosed/LSPatch/releases/download/v0.6/jar-v0.6-398-release.jar" "$TOOLS_DIR/lspatch.jar"
-download "https://gitea.tendokyu.moe/Maji/gakumas-localify-en/releases/download/latest/Localify.apk" "$TOOLS_DIR/Localify.apk"
+
+LOCALIFY_API="https://git.chinosk6.cn/api/v1/repos/chinosk/gkms-local/releases/latest"
+LOCALIFY_INFO="$(curl --fail --location --retry 3 --retry-all-errors --silent --show-error "$LOCALIFY_API" | python3 -c '
+import json, sys
+
+rel = json.load(sys.stdin)
+tag = rel.get("tag_name") or "unknown"
+apks = [a for a in rel.get("assets", []) if str(a.get("name", "")).lower().endswith(".apk")]
+if not apks:
+    raise SystemExit(f"No .apk asset found in {tag} release")
+asset = next((a for a in apks if "localify" in str(a.get("name", "")).lower()), apks[0])
+url = str(asset.get("browser_download_url", ""))
+if not url.startswith("https://git.chinosk6.cn/"):
+    raise SystemExit(f"Unexpected Localify download URL: {url}")
+print(tag)
+print(asset["name"])
+print(url)
+')"
+LOCALIFY_TAG="$(printf '%s\n' "$LOCALIFY_INFO" | sed -n '1p')"
+LOCALIFY_NAME="$(printf '%s\n' "$LOCALIFY_INFO" | sed -n '2p')"
+LOCALIFY_URL="$(printf '%s\n' "$LOCALIFY_INFO" | sed -n '3p')"
+echo "Downloading Localify plugin ${LOCALIFY_NAME} (${LOCALIFY_TAG})..."
+download "$LOCALIFY_URL" "$TOOLS_DIR/Localify.apk"
