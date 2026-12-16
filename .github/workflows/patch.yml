@@ -4,9 +4,19 @@ on:
   schedule:
     - cron: "0 9 * * *"
   workflow_dispatch:
+    inputs:
+      source:
+        description: "APK download source (auto tries google-play then apk-pure)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - google-play
+          - apk-pure
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   check:
@@ -20,7 +30,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION="$(python scripts/play_version.py)"
+          VERSION="$(python3 scripts/play_version.py)"
           echo "value=$VERSION" >> "$GITHUB_OUTPUT"
           if gh release view "$VERSION" >/dev/null 2>&1; then
             echo "should_build=false" >> "$GITHUB_OUTPUT"
@@ -28,17 +38,52 @@ jobs:
             echo "should_build=true" >> "$GITHUB_OUTPUT"
           fi
 
-  build:
+  fetch:
     needs: check
     if: needs.check.outputs.should_build == 'true'
+    runs-on: [self-hosted, linux, arm64]
+    permissions:
+      contents: read
+    outputs:
+      source: ${{ steps.fetch.outputs.source }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: fetch
+        name: Fetch original APK
+        env:
+          PLAY_EMAIL: ${{ secrets.PLAY_EMAIL }}
+          AAS_TOKEN: ${{ secrets.AAS_TOKEN }}
+          GSF_ID: ${{ secrets.GSF_ID }}
+          DEVICE_CONFIG_TOKEN: ${{ secrets.DEVICE_CONFIG_TOKEN }}
+          FETCH_SOURCE: ${{ inputs.source || 'auto' }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          PLAY_STATE_FILE="${HOME}/.cache/gaku-patcher/play-state.json" \
+            python3 scripts/fetch_apk.py fetch "$VERSION" raw-apk
+      - name: Upload raw APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-apk-${{ needs.check.outputs.version }}
+          path: raw-apk
+          retention-days: 1
+          compression-level: 0
+
+  build:
+    needs: [check, fetch]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     env:
-      PLAY_EMAIL: ${{ secrets.PLAY_EMAIL }}
-      AAS_TOKEN: ${{ secrets.AAS_TOKEN }}
       VERSION: ${{ needs.check.outputs.version }}
+      FETCH_SOURCE: ${{ needs.fetch.outputs.source }}
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
+      - name: Download raw APK artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: raw-apk-${{ needs.check.outputs.version }}
+          path: raw-apk
       - uses: actions/setup-java@v5
         with:
           distribution: zulu
@@ -46,8 +91,8 @@ jobs:
           java-package: jre
       - name: Download build tools
         run: bash scripts/download-tools.sh
-      - name: Download and patch APK
-        run: bash scripts/build-embedded.sh "$VERSION"
+      - name: Verify and patch APK
+        run: bash scripts/build-embedded.sh "$VERSION" raw-apk
       - name: Generate release manifest
         run: bash scripts/write-manifest.sh "$VERSION"
       - name: Publish GitHub Release
@@ -57,4 +102,4 @@ jobs:
             "build/Gaku_${VERSION}_embedded.apk.sha256" \
             manifest.json \
             --title "Gaku ${VERSION}" \
-            --notes "Embedded Localify APK for Gaku ${VERSION}."
+            --notes "Embedded Localify APK for Gaku ${VERSION} (source: ${FETCH_SOURCE}, verified official Play signature)."

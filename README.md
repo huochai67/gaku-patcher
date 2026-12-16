@@ -18,3 +18,17 @@ Worker 通过 Cloudflare 的 Git 集成自动部署，无需 GitHub Actions。
 也可以手动部署：`npm install && npm run deploy`。
 
 构建工具在工作流运行时下载，未提交到仓库。下载 API 见 [docs/API.md](docs/API.md)。
+
+## 自动构建架构
+
+`Build embedded APK` 工作流分为三段，兼顾绕开第三方源 IP 封禁与构建流程公开可审查：
+
+1. **`check` (`ubuntu-latest`)**：检查 Google Play 最新版本及对应 Release 是否已存在。
+2. **`fetch` (`[self-hosted, linux, arm64]`，仅 `contents: read`)**：使用纯 Python 标准库脚本 [scripts/fetch_apk.py](scripts/fetch_apk.py)（不依赖 `apkeep`）拉取官方原包——优先尝试 Google Play（配置了 `PLAY_EMAIL` 与 `AAS_TOKEN` 时，并自动持久化复用 `gsf_id` 与设备配置以降低风控），凭证缺失或失效时自动回退到 APKPure（精确匹配目标版本），并将原包作为 Artifact 传给下游。
+3. **`build` (`ubuntu-latest`，`contents: write`)**：下载 Artifact 后，使用 `apksigner` 校验包内每一个原始 APK 的官方 Google Play 签名证书 SHA-256 指纹及包名/版本号，确认无篡改后再执行 `APKEditor` 合并、`LSPatch` 注入并发布 GitHub Release。
+
+如需将一次性浏览器 OAuth Token（`oauth2_4/...`）换取为长期 `AAS_TOKEN`：
+
+```bash
+python3 scripts/fetch_apk.py auth --email "<PLAY_EMAIL>" --oauth-token "oauth2_4/..."
+```
